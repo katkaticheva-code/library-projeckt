@@ -2,7 +2,7 @@ from flask import Flask, request, redirect, url_for, render_template_string
 import sqlite3
 from datetime import datetime
 
-app = Flask(name)
+app = Flask(__name__)
 
 def get_db():
     conn = sqlite3.connect("database.db")
@@ -221,5 +221,5 @@ def book(id):
 
     return render_template_string(base_html, content=content)
 
-if name == "main":
+if __name__ == "__main__":
     app.run(debug=True)
